@@ -1,0 +1,42 @@
+
+"""Menu principal del proyecto Lenguajes Interpretados."""
+
+import baterias
+import tuf2000
+
+
+def main():
+    """Ejecuta el modulo seleccionado desde el menu."""
+    modulos = {
+        "1": baterias.main,
+        "2": tuf2000.main,
+    }
+
+    while True:
+        print("\n===== PROYECTO GRUPO 49 =====")
+        print("1. Banco de baterias")
+        print("2. Consulta de registros TUF-2000M")
+        print("0. Salir")
+
+        opcion = input("Seleccione una opcion: ").strip()
+
+        if opcion == "0":
+            print("Programa finalizado.")
+            break
+
+        modulo = modulos.get(opcion)
+
+        if modulo is None:
+            print("Opcion invalida. Intente nuevamente.")
+            continue
+
+        try:
+            modulo()
+        except ValueError:
+            print("Ingrese un valor numerico valido.")
+
+
+if __name__ == "__main__":
+    main()
+
+
