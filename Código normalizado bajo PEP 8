@@ -1,0 +1,55 @@
+
+"""
+Escenario 5: Gestion de voltaje en banco de baterias.
+
+Simulacion academica sin control de dispositivos fisicos.
+"""
+
+def gestionar_banco_baterias():
+    """Simula la gestion del voltaje del banco de baterias."""
+    monitoreo_activo = True
+    contador = 0
+    max_iteraciones = 20
+
+    voltaje = float(
+        input("Ingrese el voltaje inicial en V (ejemplo: 24.5): ")
+    )
+
+    while monitoreo_activo and contador < max_iteraciones:
+        contador += 1
+        print(f"\nLectura {contador}: {voltaje:.2f} V")
+
+        if voltaje > 30:
+            print(
+                "PELIGRO: Sobretension extrema. "
+                "Fusible abierto (simulado)."
+            )
+            monitoreo_activo = False
+
+        elif voltaje < 21:
+            print("Proteccion: Desconexion de carga por descarga")
+            voltaje += 1.0
+
+        elif voltaje <= 27.5:
+            print("Proteccion: Sistema operativo en flotacion")
+            voltaje += 0.2
+
+        else:
+            print("Proteccion: Disipador termico activado")
+            voltaje -= 1.5
+
+        voltaje = round(voltaje, 2)
+
+    if monitoreo_activo:
+        print(
+            "\nMonitoreo finalizado: "
+            "se alcanzaron las 20 iteraciones."
+        )
+    else:
+        print("\nMonitoreo detenido por sobretension.")
+
+
+if __name__ == "__main__":
+    gestionar_banco_baterias()
+
+
