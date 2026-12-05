@@ -10,8 +10,14 @@ MODULOS = {
     "1": ("Banco de baterías", baterias.gestionar_banco_baterias),
     "2": ("Consulta de registros TUF-2000M", tuf2000.consultar_registros),
     "3": ("Consulta de registros MPU6050", mpu6050.consultar_registros_mpu),
-    "4": ("Control de temperatura del autoclave (MAX31855)", max31855.controlar_autoclave, ),
-    "5": ("Sincronización de frecuencia en inversores", frecuencia_inversor.sincronizar_frecuencia, ),
+    "4": (
+        "Control de temperatura del autoclave (MAX31855)",
+        max31855.controlar_autoclave,
+    ),
+    "5": (
+        "Sincronización de frecuencia en inversores",
+        frecuencia_inversor.sincronizar_frecuencia,
+    ),
 }
 
 
