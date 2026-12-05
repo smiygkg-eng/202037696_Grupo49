@@ -6,7 +6,20 @@ Ejecute el menú con Python 3 desde este directorio:
 python main.py
 ```
 
-- **Banco de baterías (Tarea 2).** Simula los estados de un banco según el voltaje inicial. Pruebe con 24.5 V para recorrer la simulación y con 31 V para comprobar la parada por sobretensión.
-- **TUF-2000M (Tarea 3).** Consulta un diccionario académico de registros. Pruebe con 0x01, «caudal instantáneo», una dirección inexistente y «salir». También puede realizar cinco consultas para verificar el límite.
+| Opción | Módulo | Pruebas sugeridas |
+| --- | --- | --- |
+| 1 | `baterias.py`: banco de baterías (Tarea 2) | 24.5 V recorre la simulación; 31 V comprueba la parada por sobretensión. |
+| 2 | `tuf2000.py`: registros TUF-2000M (Tarea 3) | 0x01, «caudal instantáneo» (con o sin tilde), una dirección inexistente, «salir» y cinco consultas para ver el límite. |
+| 3 | `mpu6050.py`: registros MPU6050 | 0x3B o 0x3b, 0x6B, una dirección inexistente, «salir» y cinco consultas. |
+| 4 | `max31855.py`: control del autoclave | Sin entrada: simula 10 lecturas del termopar desde 108 °C. |
+| 5 | `frecuencia_inversor.py`: frecuencia de inversores | Sin entrada: valida 4000 lecturas, mide el tiempo de CPU y prueba la alerta. |
 
-Cada módulo puede ejecutarse por separado con `python baterias.py` o `python tuf2000.py`. Las pruebas son simuladas. No hay conexión con equipos ni con un bus Modbus.
+Cada módulo también se puede ejecutar por separado, por ejemplo `python mpu6050.py`.
+Las pruebas son simuladas: no hay conexión con equipos ni con un bus Modbus o I2C.
+
+Para verificar el estilo PEP 8:
+
+```text
+python -m pip install flake8
+python -m flake8 .
+```
